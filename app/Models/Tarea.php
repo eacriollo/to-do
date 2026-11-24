@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Tarea extends Model
 {
@@ -29,7 +30,7 @@ class Tarea extends Model
         ];
     }
 
-    public function proyecto(): BelongsTo
+    public function proyectos(): BelongsTo
     {
         return $this->belongsTo(Proyecto::class);
     }
