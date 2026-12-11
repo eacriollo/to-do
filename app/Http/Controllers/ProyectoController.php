@@ -34,5 +34,19 @@ class ProyectoController extends Controller
 
         return response()->json($proyectos);
     }
+
+    public function show(Proyecto $proyecto)
+    {
+
+        return response()->json($proyecto);
+    }
+
+    public function tareas(Proyecto $proyecto)
+    {
+
+        $tareas = $proyecto->tareas()->get();
+
+        return response()->json($tareas);
+    }
 }
 
