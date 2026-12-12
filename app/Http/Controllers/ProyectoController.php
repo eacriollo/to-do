@@ -14,15 +14,24 @@ class ProyectoController extends Controller
         $titulo = 'Mis proyectos';
         $descripcion = 'Sistema de administración de proyectos y tareas';
 
-        $proyectos = Proyecto::OrderBy('created_at', 'desc')
-            ->orderBy('id')
+        $proyectos = Proyecto::with('user')
+            ->withCount(['tareas',
+            'tareas as tareas_pendientes_count' => function ($query) {
+                $query->where('completada', false);
+            },
+            'tareas as tareas_completadas_count' => function ($query) {
+                $query->where('completada', true);
+            }
+            ])
+            ->OrderBy('created_at', 'desc')
+            ->orderBy('id', 'desc')
             ->get();
 
-        return view('proyectos.index',
-            compact(
-                'titulo',
-                'proyectos',
-                'descripcion'
+
+        return view('proyectos.index', compact(
+            'titulo',
+            'descripcion',
+            'proyectos'
             ));
     }
 
