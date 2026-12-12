@@ -11,11 +11,19 @@ class ProyectoController extends Controller
 
     public function index()
     {
-        $proyectos = Proyecto::orderBy('id')->get();
+        $titulo = 'Mis proyectos';
+        $descripcion = 'Sistema de administración de proyectos y tareas';
 
+        $proyectos = Proyecto::OrderBy('created_at', 'desc')
+            ->orderBy('id')
+            ->get();
 
-
-        return response()->json($proyectos);
+        return view('proyectos.index',
+            compact(
+                'titulo',
+                'proyectos',
+                'descripcion'
+            ));
     }
 
     public function total()
