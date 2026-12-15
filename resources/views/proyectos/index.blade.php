@@ -48,7 +48,11 @@
             @forelse($proyectos as $proyecto)
                 <tr>
                     <td>{{ $proyecto->id }}</td>
-                    <td>{{ $proyecto->nombre }}</td>
+                    <td>
+                        <a href="{{ route('proyectos.show', $proyecto) }}">
+                            {{ $proyecto->nombre }}
+                        </a>
+                    </td>
                     <td>{{ $proyecto->color }}</td>
                     <td>{{ $proyecto->created_at }}</td>
                     <td>{{ $proyecto->user->name }}</td>

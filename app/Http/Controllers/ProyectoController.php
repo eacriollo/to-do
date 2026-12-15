@@ -48,7 +48,22 @@ class ProyectoController extends Controller
     public function show(Proyecto $proyecto)
     {
 
-        return response()->json($proyecto);
+        $proyecto->load([
+            'user',
+            'tareas'
+        ]);
+
+        $proyecto->loadCount([
+            'tareas',
+            'tareas as tareas_pendientes_count' => function ($query) {
+                $query->where('completada', false);
+
+            },
+            'tareas as tareas_completadas_count' => function ($query) {
+                $query->where('completada', true);
+            }
+        ]);
+        return view('proyectos.show', compact('proyecto'));
     }
 
     public function tareas(Proyecto $proyecto)
