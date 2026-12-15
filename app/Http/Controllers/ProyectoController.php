@@ -15,14 +15,7 @@ class ProyectoController extends Controller
         $descripcion = 'Sistema de administración de proyectos y tareas';
 
         $proyectos = Proyecto::with('user')
-            ->withCount(['tareas',
-            'tareas as tareas_pendientes_count' => function ($query) {
-                $query->where('completada', false);
-            },
-            'tareas as tareas_completadas_count' => function ($query) {
-                $query->where('completada', true);
-            }
-            ])
+            ->conIndicadores()
             ->OrderBy('created_at', 'desc')
             ->orderBy('id', 'desc')
             ->get();

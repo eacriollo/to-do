@@ -41,6 +41,7 @@
                 <th>Estados tipo</th>
                 <th>Pendientes</th>
                 <th>Completadas</th>
+                <th>Avance</th>
             </tr>
         </thead>
         <tbody>
@@ -53,24 +54,14 @@
                     <td>{{ $proyecto->user->name }}</td>
                     <td>{{ $proyecto->tareas_count}}</td>
                     <td>{{ $proyecto->tareas_count > 0 ? 'Con tareas': 'Sin tareas' }}</td>
-                    <td>@if($proyecto->tareas_count === 0)
-                        Sin tareas
-                        @elseif($proyecto->tareas_completadas_count === 0)
-                            Pendientes
-                        @elseif($proyecto->tareas_completadas_count === $proyecto->tareas_count)
-                            Completadas
-                        @else
-                            En progreso
-                    @endif
-
-
-                    </td>
+                    <td>{{ $proyecto->estado }}</td>
                     <td>{{ $proyecto->tareas_pendientes_count }}</td>
                     <td>{{ $proyecto->tareas_completadas_count }}</td>
+                    <td>{{$proyecto->avance}}</td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="10">No hay proyectos disponibles</td>
+                    <td colspan="11">No hay proyectos disponibles</td>
                 </tr>
             @endforelse
 
